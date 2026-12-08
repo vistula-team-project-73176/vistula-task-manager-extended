@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Task Statistics</title>
+<style>
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;max-width:650px;margin:2rem auto;padding:0 1rem;background:#f8f9fa;color:#333}
+.card{background:#fff;padding:1.2rem;border-radius:8px;box-shadow:0 2px 5px rgba(0,0,0,.05);margin-bottom:1rem}
+button{padding:.5rem 1rem;background:#0066cc;color:#fff;border:none;border-radius:4px;cursor:pointer}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;border-bottom:1px solid #eee}
+#error{color:#721c24;background:#f8d7da;padding:.5rem;border-radius:4px;display:none}
+</style>
+</head>
+<body>
+<h1>Task Statistics</h1>
+<p>Implemented by student ID: <strong id="student-id"></strong></p>
+<p><button id="refresh">Refresh Statistics</button> <a href="index.html">Back to Task Manager</a></p>
+<div id="error"></div>
+<div class="card">
+  <p>Total tasks: <strong id="total">-</strong></p>
+  <p>Completed: <strong id="completed">-</strong></p>
+  <p>Incomplete: <strong id="incomplete">-</strong></p>
+  <p>Completed percentage: <strong id="percent">-</strong></p>
+</div>
+<div class="card"><h2>Tasks per category</h2>
+  <table><thead><tr><th>Category</th><th>Tasks</th></tr></thead><tbody id="per-category"></tbody></table>
+</div>
+<script>
+// Student ID of whoever implemented THIS page (partner's ID in your repo, your ID in your partner's repo)
+const STUDENT_ID = "PARTNER_STUDENT_ID";
+document.getElementById("student-id").textContent = STUDENT_ID;
+
+async function loadStatistics() {
+  const err = document.getElementById("error");
+  err.style.display = "none";
+  try {
+    const config = await (await fetch("config.json")).json();
+    const res = await fetch(`${config.supabaseUrl}/rest/v1/tasks?select=*,categories(name)`, {
+      headers: { apikey: config.supabasePublishableKey, Authorization: `Bearer ${config.supabasePublishableKey}` }
+    });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const tasks = await res.json();
+    const total = tasks.length;
+    const done = tasks.filter(t => t.completed).length;
+    document.getElementById("total").textContent = total;
+    document.getElementById("completed").textContent = done;
+    document.getElementById("incomplete").textContent = total - done;
+    document.getElementById("percent").textContent = (total ? (done / total) * 100 : 0).toFixed(1) + "%";
+    const counts = {};
+    tasks.forEach(t => { const n = t.categories?.name ?? "No category"; counts[n] = (counts[n] || 0) + 1; });
+    document.getElementById("per-category").innerHTML =
+      Object.entries(counts).map(([n, c]) => `<tr><td></td><td>${c}</td></tr>`).join("") || "<tr><td colspan=2>No tasks</td></tr>";
+    document.querySelectorAll("#per-category tr").forEach((tr, i) => { tr.firstChild.textContent = Object.keys(counts)[i]; });
+  } catch (e) {
+    err.textContent = "Could not load statistics: " + e.message;
+    err.style.display = "block";
+  }
+}
+document.getElementById("refresh").addEventListener("click", loadStatistics);
+loadStatistics();
+</script>
+</body>
+</html>
