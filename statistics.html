@@ -32,6 +32,16 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:.4rem;bo
 const STUDENT_ID = "73484";
 document.getElementById("student-id").textContent = STUDENT_ID;
 
+const tasks = await api('tasks?select=*,categories(name)');
+const total = tasks.length;
+const done = tasks.filter(t => t.completed).length;
+const pct = total ? ((done / total) * 100).toFixed(1) : 0;
+const perCategory = {};
+tasks.forEach(t => {
+  const n = t.categories?.name ?? 'No category';
+  perCategory[n] = (perCategory[n] || 0) + 1;
+});
+
 async function loadStatistics() {
   const err = document.getElementById("error");
   err.style.display = "none";
