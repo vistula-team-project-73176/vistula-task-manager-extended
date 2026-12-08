@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager Extended</title>
+  <script src="app.js" defer></script>
+  <style>
+    body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; font: 16px Arial, sans-serif; color: #202820; }
+    header, nav, .filters, .actions { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    section { margin: 1.5rem 0; padding: 1rem; border: 1px solid #ccd5ce; border-radius: 8px; }
+    form { display: grid; gap: .6rem; max-width: 500px; }
+    input, textarea, select, button { padding: .6rem; font: inherit; }
+    #task-list { display: grid; gap: .8rem; }
+    .task-item { padding: 1rem; border: 1px solid #ccd5ce; border-radius: 8px; }
+    #status-message { min-height: 1.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Task Manager Extended</h1>
+      <p>Student ID: <strong id="student-id">73176</strong></p>
+    </div>
+    <nav aria-label="Main navigation">
+      <a href="statistics.html">Statistics</a>
+    </nav>
+  </header>
+
+  <p id="status-message" role="status" aria-live="polite"></p>
+
+  <section aria-labelledby="task-form-heading">
+    <h2 id="task-form-heading">Add or edit a task</h2>
+    <form id="task-form">
+      <label for="task-title">Task title</label>
+      <input id="task-title" name="title" type="text" required>
+
+      <label for="task-description">Description</label>
+      <textarea id="task-description" name="description"></textarea>
+
+      <label for="task-category">Category</label>
+      <select id="task-category" name="category_id" required>
+        <option value="">Choose a category</option>
+      </select>
+
+      <button id="task-submit" type="submit">Add task</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="category-heading">
+    <h2 id="category-heading">Categories</h2>
+    <form id="category-form">
+      <label for="category-name">New category name</label>
+      <input id="category-name" name="name" type="text" required>
+      <button type="submit">Add category</button>
+    </form>
+    <ul id="category-list" aria-label="Available categories"></ul>
+  </section>
+
+  <section aria-labelledby="tasks-heading">
+    <h2 id="tasks-heading">Tasks</h2>
+    <div class="filters">
+      <label for="filter-category">
+        Filter by category
+        <select id="filter-category">
+          <option value="">All categories</option>
+        </select>
+      </label>
+
+      <label for="filter-status">
+        Filter by status
+        <select id="filter-status">
+          <option value="">All tasks</option>
+          <option value="false">Incomplete</option>
+          <option value="true">Completed</option>
+        </select>
+      </label>
+
+      <button id="clear-filters" type="button">Clear filters</button>
+    </div>
+
+    <div id="task-list" aria-live="polite"></div>
+  </section>
+</body>
+</html>
