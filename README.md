@@ -3,7 +3,9 @@
 A static JavaScript task manager that uses Supabase REST API to save tasks and categories.
 
 **Student ID:** 73176
+
 **Live Application:** https://vistula-team-project-73176.github.io/vistula-task-manager-extended/
+
 **Statistics Page:**  https://vistula-team-project-73176.github.io/vistula-task-manager-extended/statistics.html
 
 ## Database
@@ -27,7 +29,7 @@ GET /rest/v1/tasks?category_id=eq.<category-id>
 GET /rest/v1/tasks?completed=eq.false
 PATCH /rest/v1/tasks?id=eq.<real-task-id>
 DELETE /rest/v1/tasks?id=eq.<real-task-id>
-
+```
 ## Collaboration Pull Requests
 
 - Partner’s merged PR adding `statistics.html` to this repository: https://github.com/vistula-team-project-73176/vistula-task-manager-extended/pull/1
